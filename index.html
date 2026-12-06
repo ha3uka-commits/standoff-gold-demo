@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Standoff Gold Demo</title>
+<style>
+body {
+  background:#10151e;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+h1 {color:#ffbd32}
+.pack {
+  background:#202b3a;
+  padding:20px;
+  margin:15px auto;
+  max-width:300px;
+  border-radius:15px;
+}
+button {
+  background:#ffbd32;
+  border:0;
+  padding:12px 25px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>STANDOFF GOLD</h1>
+<h2>Мой баланс: <span id="gold">0</span> G</h2>
+
+<div id="shop"></div>
+
+<script>
+let balance = 0;
+let packs = [
+[100,"1,99 €"],
+[500,"4,99 €"],
+[1000,"9,99 €"],
+[5000,"34,99 €"]
+];
+
+packs.forEach(p => {
+shop.innerHTML += 
+<div class="pack">
+<h2>🟡 ${p[0]} GOLD</h2>
+<p>${p[1]}</p>
+<button onclick="buy(${p[0]})">
+Купить
+</button>
+</div>;
+});
+
+function buy(amount) {
+balance += amount;
+document.getElementById("gold").innerText = balance;
+alert("Демо-покупка успешна! Голда начислена.");
+}
+</script>
+
+</body>
+</html>
